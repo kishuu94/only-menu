@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Spice Haven — Menu</title>
+<meta name="description" content="Explore the authentic vegetarian menu at Spice Haven. Pure veg Indian cuisine crafted with love and tradition."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════
+   RESET & VARIABLES
+   ══════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#F7F0E6;--parchment:#EDE0CC;--sand:#D9C4A0;
+  --clay:#B07D4A;--spice:#9C4F1A;--bark:#3E1F05;
+  --bark-light:#5C3318;--bark-mid:#7A3F14;
+  --white:#FFFFFF;--card-bg:rgba(255,252,247,0.92);
+  --green:#2E7D32;--green-bg:#E8F5E9;--green-border:#A5D6A7;
+  --red:#E53935;
+  --shadow:0 2px 16px rgba(62,31,5,0.08);
+  --shadow-md:0 4px 20px rgba(62,31,5,0.10);
+  --shadow-lg:0 8px 32px rgba(62,31,5,0.16);
+}
+/* ══════════════════════════════════════
+   BODY & LAYOUT — natural scroll
+   ══════════════════════════════════════ */
+html{scroll-behavior:smooth}
+body{
+  font-family:'Jost',sans-serif;
+  background:var(--cream);
+  color:var(--bark);
+  max-width:480px;
+  margin:0 auto;
+  position:relative;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+/* ══════════════════════════════════════
+   HEADER
+   ══════════════════════════════════════ */
+.header{
+  background:var(--bark);
+  padding:14px 16px 12px;
+  position:relative;
+  z-index:50;
+}
+.header-top{
+  display:flex;align-items:center;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+.logo-row{display:flex;align-items:center;gap:8px}
+.logo-flame{font-size:1.3rem}
+.logo-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:700;
+  color:var(--cream);letter-spacing:0.04em;
+}
+.logo-tag{
+  font-size:0.58rem;font-weight:400;
+  color:var(--sand);letter-spacing:0.15em;
+  text-transform:uppercase;display:block;line-height:1;
+}
+.veg-badge{
+  display:flex;align-items:center;gap:5px;
+  background:var(--green-bg);border:1px solid var(--green-border);
+  border-radius:20px;padding:3px 10px;
+  font-size:0.65rem;font-weight:500;color:var(--green);
+}
+.veg-dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+/* cart btn */
+.cart-btn{
+  position:relative;
+  background:var(--spice);border:none;border-radius:50%;
+  width:40px;height:40px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:1.1rem;
+  box-shadow:0 2px 10px rgba(156,79,26,0.4);
+  transition:transform 0.15s ease,box-shadow 0.15s;
+  flex-shrink:0;
+}
+.cart-btn:active{transform:scale(0.9)}
+.cart-btn:hover{box-shadow:0 4px 16px rgba(156,79,26,0.5)}
+.cart-badge{
+  position:absolute;top:-4px;right:-4px;
+  background:var(--red);color:#fff;
+  font-size:0.6rem;font-weight:600;
+  width:18px;height:18px;border-radius:50%;
+  display:none;align-items:center;justify-content:center;
+  border:2px solid var(--bark);
+}
+.cart-badge.show{display:flex}
+/* search */
+.search-wrap{position:relative}
+.search-input{
+  width:100%;height:40px;border-radius:12px;border:none;
+  background:rgba(247,240,230,0.1);
+  color:var(--cream);
+  font-family:'Jost',sans-serif;font-size:0.85rem;
+  padding:0 14px 0 38px;outline:none;
+  transition:background 0.25s,box-shadow 0.25s;
+}
+.search-input:focus{
+  background:rgba(247,240,230,0.16);
+  box-shadow:0 0 0 2px rgba(156,79,26,0.3);
+}
+.search-input::placeholder{color:rgba(247,240,230,0.4)}
+.search-icon{
+  position:absolute;left:12px;top:50%;
+  transform:translateY(-50%);
+  font-size:0.9rem;opacity:0.45;pointer-events:none;
+}
+.search-clear{
+  position:absolute;right:12px;top:50%;
+  transform:translateY(-50%);
+  background:none;border:none;color:var(--sand);
+  font-size:1rem;cursor:pointer;display:none;padding:0;line-height:1;
+}
+/* ══════════════════════════════════════
+   HERO SECTION
+   ══════════════════════════════════════ */
+.hero{
+  background:linear-gradient(165deg,var(--bark) 0%,var(--bark-light) 40%,var(--bark-mid) 100%);
+  padding:40px 24px 36px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 25% 20%,rgba(156,79,26,0.18) 0%,transparent 55%),
+    radial-gradient(ellipse at 75% 75%,rgba(176,125,74,0.12) 0%,transparent 50%);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:1}
+.hero-flame{
+  font-size:3rem;display:block;margin-bottom:12px;
+  filter:drop-shadow(0 0 20px rgba(255,170,50,0.35));
+}
+.hero-ornament{
+  display:flex;align-items:center;justify-content:center;
+  gap:12px;margin:10px 0;
+}
+.hero-ornament::before,.hero-ornament::after{
+  content:'';width:48px;height:1px;
+  background:linear-gradient(to right,transparent,var(--sand));
+}
+.hero-ornament::after{
+  background:linear-gradient(to left,transparent,var(--sand));
+}
+.hero-ornament span{color:var(--sand);font-size:0.55rem;letter-spacing:0.2em}
+.hero-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.4rem;font-weight:700;
+  color:var(--cream);letter-spacing:0.06em;
+  line-height:1.1;margin-bottom:2px;
+}
+.hero-subtitle{
+  font-size:0.72rem;font-weight:400;
+  color:var(--sand);letter-spacing:0.22em;
+  text-transform:uppercase;margin-bottom:4px;
+}
+.hero-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;font-weight:400;font-style:italic;
+  color:rgba(247,240,230,0.6);
+  line-height:1.5;margin-bottom:20px;
+}
+.hero-chips{
+  display:flex;flex-wrap:wrap;justify-content:center;
+  gap:8px;margin-bottom:24px;
+}
+.hero-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 14px;border-radius:20px;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.1);
+  color:var(--sand);font-size:0.68rem;font-weight:400;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+.scroll-cue{
+  color:rgba(247,240,230,0.4);font-size:0.68rem;
+  letter-spacing:0.12em;text-transform:uppercase;
+}
+.scroll-cue-arrow{
+  display:block;font-size:1rem;margin-top:4px;
+}
+/* ══════════════════════════════════════
+   TABS — pill-style, sticky
+   ══════════════════════════════════════ */
+.tabs-wrap{
+  position:sticky;top:0;z-index:50;
+  background:var(--cream);
+  padding:10px 10px;
+  border-bottom:1px solid rgba(217,196,160,0.45);
+  overflow-x:auto;scrollbar-width:none;
+  box-shadow:0 2px 8px rgba(62,31,5,0.04);
+}
+.tabs-wrap::-webkit-scrollbar{display:none}
+.tabs{display:flex;gap:7px}
+.tab{
+  flex-shrink:0;
+  padding:7px 15px;
+  font-size:0.68rem;font-weight:500;
+  letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--clay);
+  border:1px solid var(--sand);
+  background:var(--white);
+  cursor:pointer;
+  border-radius:22px;
+  transition:all 0.25s ease;
+  white-space:nowrap;
+  font-family:'Jost',sans-serif;
+}
+.tab:hover{background:var(--parchment)}
+.tab.active{
+  color:var(--white);
+  background:var(--spice);
+  border-color:var(--spice);
+  box-shadow:0 3px 12px rgba(156,79,26,0.3);
+}
+/* ══════════════════════════════════════
+   MENU AREA
+   ══════════════════════════════════════ */
+.menu-area{
+  padding:14px 10px 24px;
+  min-height:50vh;
+  scroll-margin-top:52px;
+}
+/* section */
+.section{margin-bottom:22px}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;font-weight:700;
+  color:var(--bark);
+  padding:6px 6px 10px;
+  border-bottom:1px solid var(--sand);
+  margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.section-title span{font-size:1.05rem}
+/* ── 2-COLUMN GRID ── */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+/* ══════════════════════════════════════
+   DISH CARD — glassmorphism
+   ══════════════════════════════════════ */
+.card{
+  background:var(--card-bg);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-radius:14px;
+  border:1px solid rgba(217,196,160,0.4);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:var(--shadow-md);
+  transition:transform 0.25s ease,box-shadow 0.25s ease;
+  position:relative;
+  cursor:pointer;
+}
+.card:active{transform:scale(0.97)}
+.card:hover{box-shadow:0 6px 24px rgba(62,31,5,0.14)}
+.card-img-wrap{
+  position:relative;width:100%;
+  padding-top:68%;overflow:hidden;
+  background:var(--parchment);
+}
+.card-img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform 0.5s ease;
+}
+.card:hover .card-img{transform:scale(1.08)}
+.card-veg{
+  position:absolute;top:7px;left:7px;
+  width:15px;height:15px;
+  border:1.5px solid var(--green);
+  border-radius:3px;background:rgba(255,255,255,0.92);
+  display:flex;align-items:center;justify-content:center;
+  z-index:2;
+}
+.card-veg-dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.card-popular{
+  position:absolute;top:7px;right:7px;
+  background:linear-gradient(135deg,var(--spice),#C0611E);
+  color:#fff;
+  font-size:0.5rem;font-weight:600;
+  letter-spacing:0.06em;text-transform:uppercase;
+  padding:3px 8px;border-radius:20px;z-index:2;
+  box-shadow:0 2px 6px rgba(156,79,26,0.3);
+}
+.card-body{
+  padding:9px 9px 11px;
+  display:flex;flex-direction:column;flex:1;
+}
+.card-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.95rem;font-weight:700;
+  color:var(--bark);line-height:1.2;
+  margin-bottom:3px;
+}
+.card-desc{
+  font-size:0.65rem;font-weight:300;
+  color:var(--clay);line-height:1.5;
+  margin-bottom:8px;flex:1;
+  display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden;
+}
+.card-footer{
+  display:flex;align-items:center;
+  justify-content:space-between;
+  border-top:1px solid rgba(217,196,160,0.3);
+  padding-top:8px;
+}
+.card-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.08rem;font-weight:700;color:var(--spice);
+}
+.add-btn{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--spice);border:none;
+  color:#fff;font-size:1.15rem;line-height:1;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:transform 0.15s,background 0.15s,box-shadow 0.15s;
+  flex-shrink:0;
+}
+.add-btn:active{transform:scale(0.8);background:var(--bark)}
+.add-btn:hover{box-shadow:0 2px 10px rgba(156,79,26,0.4)}
+/* ── tag chips ── */
+.card-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px}
+.tag{
+  font-size:0.5rem;font-weight:500;letter-spacing:0.04em;
+  text-transform:uppercase;padding:2px 7px;border-radius:20px;
+  display:inline-flex;align-items:center;gap:2px;
+}
+.tag-spicy{background:#FFF3E0;color:#BF360C;border:1px solid #FFCC80}
+.tag-mild{background:#E3F2FD;color:#1565C0;border:1px solid #90CAF9}
+.tag-new{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+/* no results */
+.no-results{
+  text-align:center;padding:3rem 1rem;
+  color:var(--clay);font-size:0.85rem;
+}
+.no-results strong{color:var(--bark)}
+/* ══════════════════════════════════════
+   TOAST
+   ══════════════════════════════════════ */
+.toast{
+  position:fixed;
+  top:16px;left:50%;
+  transform:translateX(-50%) translateY(-100px);
+  background:var(--bark);color:var(--cream);
+  font-size:0.78rem;font-weight:500;
+  padding:10px 20px;border-radius:30px;
+  box-shadow:var(--shadow-lg);
+  z-index:500;white-space:nowrap;
+  transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  pointer-events:none;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* ══════════════════════════════════════
+   OVERLAY & CART DRAWER
+   ══════════════════════════════════════ */
+.overlay{
+  position:fixed;inset:0;
+  background:rgba(30,10,0,0.45);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  z-index:200;
+  opacity:0;pointer-events:none;
+  transition:opacity 0.3s ease;
+}
+.overlay.open{opacity:1;pointer-events:all}
+.cart-drawer{
+  position:fixed;top:0;right:-100%;
+  width:88%;max-width:360px;height:100vh;
+  background:var(--cream);
+  z-index:300;
+  display:flex;flex-direction:column;
+  transition:right 0.4s cubic-bezier(0.4,0,0.2,1);
+  box-shadow:-8px 0 40px rgba(30,10,0,0.25);
+}
+.cart-drawer.open{right:0}
+.drawer-header{
+  background:var(--bark);
+  padding:18px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.drawer-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;font-weight:700;color:var(--cream);
+  display:flex;align-items:center;gap:8px;
+}
+.drawer-close{
+  background:rgba(255,255,255,0.1);
+  border:none;border-radius:50%;
+  width:34px;height:34px;
+  color:var(--cream);font-size:1.1rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background 0.2s,transform 0.15s;
+}
+.drawer-close:hover{background:rgba(255,255,255,0.2)}
+.drawer-close:active{transform:scale(0.9)}
+.drawer-body{
+  flex:1;overflow-y:auto;padding:14px;
+  scrollbar-width:none;
+}
+.drawer-body::-webkit-scrollbar{display:none}
+.cart-empty{text-align:center;padding:3rem 1rem;color:var(--clay)}
+.cart-empty-icon{font-size:2.5rem;margin-bottom:10px}
+.cart-empty p{font-size:0.82rem;line-height:1.6}
+/* cart item */
+.cart-item{
+  display:flex;align-items:center;gap:10px;
+  background:var(--card-bg);
+  border:1px solid rgba(217,196,160,0.4);
+  border-radius:12px;padding:10px;
+  margin-bottom:8px;
+  transition:transform 0.15s;
+}
+.cart-item:active{transform:scale(0.98)}
+.cart-item-img{
+  width:52px;height:52px;border-radius:10px;
+  object-fit:cover;flex-shrink:0;
+  background:var(--parchment);
+}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-name{
+  font-size:0.82rem;font-weight:600;color:var(--bark);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.cart-item-price{font-size:0.75rem;color:var(--spice);font-weight:500;margin-top:2px}
+.qty-row{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qty-btn{
+  width:24px;height:24px;border-radius:50%;
+  background:var(--spice);border:none;color:#fff;
+  font-size:0.9rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform 0.12s,background 0.12s;
+}
+.qty-btn:active{transform:scale(0.8)}
+.qty-btn.minus{background:var(--parchment);color:var(--bark);border:1px solid var(--sand)}
+.qty-num{font-size:0.85rem;font-weight:600;color:var(--bark);min-width:18px;text-align:center}
+.drawer-footer{
+  border-top:1px solid var(--sand);
+  padding:14px 16px;flex-shrink:0;
+  background:var(--card-bg);
+}
+.total-row{
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;
+}
+.total-label{font-size:0.75rem;color:var(--clay)}
+.total-items{font-size:0.82rem;font-weight:600;color:var(--bark)}
+.total-bill-label{font-size:0.82rem;font-weight:600;color:var(--bark)}
+.total-bill-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;font-weight:700;color:var(--spice);
+}
+/* ══════════════════════════════════════
+   BOTTOM BAR
+   ══════════════════════════════════════ */
+.bottom-bar{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:480px;
+  background:var(--bark);
+  padding:12px 16px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  z-index:100;
+  box-shadow:0 -4px 24px rgba(30,10,0,0.25);
+  border-radius:16px 16px 0 0;
+}
+.bottom-bar-info{color:var(--cream)}
+.bottom-bar-items{font-size:0.7rem;color:var(--sand);margin-bottom:2px}
+.bottom-bar-total{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;font-weight:700;color:var(--cream);
+}
+.view-cart-btn{
+  background:var(--spice);border:none;
+  color:#fff;font-family:'Jost',sans-serif;
+  font-size:0.8rem;font-weight:600;
+  padding:10px 20px;border-radius:25px;
+  cursor:pointer;letter-spacing:0.06em;
+  transition:background 0.15s,transform 0.1s,box-shadow 0.2s;
+  display:flex;align-items:center;gap:6px;
+  box-shadow:0 2px 10px rgba(156,79,26,0.3);
+}
+.view-cart-btn:active{transform:scale(0.95)}
+.view-cart-btn:hover{box-shadow:0 4px 18px rgba(156,79,26,0.45)}
+.bottom-bar.hidden{display:none}
+/* ══════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════ */
+.footer{
+  background:var(--bark);
+  padding:36px 20px 90px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.footer::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 20% 80%,rgba(156,79,26,0.12) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 20%,rgba(176,125,74,0.08) 0%,transparent 40%);
+  pointer-events:none;
+}
+.footer-content{position:relative;z-index:1}
+.footer-brand{margin-bottom:24px}
+.footer-flame{font-size:1.8rem;display:block;margin-bottom:8px;
+  filter:drop-shadow(0 0 12px rgba(255,170,50,0.3))}
+.footer-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:700;color:var(--cream);
+  letter-spacing:0.05em;margin-bottom:2px;
+}
+.footer-tagline{
+  font-size:0.7rem;color:var(--sand);
+  letter-spacing:0.18em;text-transform:uppercase;
+}
+.footer-divider{
+  width:50px;height:1px;
+  background:linear-gradient(to right,transparent,var(--clay),transparent);
+  margin:20px auto;
+}
+.footer-section-label{
+  font-size:0.6rem;font-weight:500;
+  color:var(--clay);letter-spacing:0.18em;
+  text-transform:uppercase;margin-bottom:12px;
+}
+/* info items */
+.footer-info{margin-bottom:4px}
+.footer-info-item{
+  display:flex;align-items:center;justify-content:center;
+  gap:8px;margin-bottom:10px;
+  color:var(--sand);font-size:0.76rem;font-weight:300;
+}
+.footer-info-item span:first-child{font-size:0.85rem}
+/* social pills */
+.footer-social{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+  margin-bottom:4px;
+}
+.social-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:7px 16px;border-radius:22px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  color:var(--sand);font-size:0.72rem;font-weight:400;
+  text-decoration:none;
+  transition:background 0.2s,transform 0.15s,border-color 0.2s;
+}
+.social-pill:hover{
+  background:rgba(255,255,255,0.12);
+  border-color:rgba(255,255,255,0.18);
+  transform:translateY(-1px);
+}
+.social-pill:active{transform:scale(0.95)}
+/* wifi */
+.footer-wifi{margin-bottom:4px}
+.wifi-details{
+  display:flex;flex-direction:column;gap:4px;
+  align-items:center;
+}
+.wifi-details span{
+  font-size:0.72rem;color:var(--sand);font-weight:300;
+}
+.wifi-details strong{font-weight:500;color:var(--cream)}
+.footer-bottom{margin-top:4px}
+.footer-love{
+  font-size:0.72rem;color:rgba(247,240,230,0.5);margin-bottom:4px;
+}
+.footer-copy{
+  font-size:0.62rem;color:rgba(247,240,230,0.3);margin-bottom:2px;
+}
+.footer-powered{
+  font-size:0.58rem;color:rgba(247,240,230,0.25);
+  letter-spacing:0.08em;
+}
+/* ══════════════════════════════════════
+   ANIMATIONS
+   ══════════════════════════════════════ */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes flicker{
+  0%,100%{filter:drop-shadow(0 0 20px rgba(255,170,50,0.35))}
+  50%{filter:drop-shadow(0 0 30px rgba(255,170,50,0.55))}
+}
+@keyframes bounceDown{
+  0%,20%,50%,80%,100%{transform:translateY(0)}
+  40%{transform:translateY(5px)}
+  60%{transform:translateY(2px)}
+}
+@keyframes softPulse{
+  0%,100%{box-shadow:0 2px 10px rgba(156,79,26,0.3)}
+  50%{box-shadow:0 2px 10px rgba(156,79,26,0.3),0 0 0 4px rgba(156,79,26,0.12)}
+}
+@keyframes addPop{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.25)}
+  100%{transform:scale(1)}
+}
+/* hero entry animations */
+.hero-flame{animation:fadeUp 0.6s ease both 0.1s,flicker 3s ease-in-out infinite 0.8s}
+.hero-ornament{animation:fadeUp 0.5s ease both 0.2s}
+.hero-name{animation:fadeUp 0.5s ease both 0.25s}
+.hero-subtitle{animation:fadeUp 0.5s ease both 0.3s}
+.hero-tagline{animation:fadeUp 0.5s ease both 0.4s}
+.hero-chips{animation:fadeUp 0.5s ease both 0.5s}
+.scroll-cue{animation:fadeUp 0.5s ease both 0.6s}
+.scroll-cue-arrow{animation:bounceDown 2s ease-in-out infinite 1.2s}
+/* card stagger */
+.card{animation:fadeUp 0.4s ease both}
+.card:nth-child(1){animation-delay:0.03s}
+.card:nth-child(2){animation-delay:0.08s}
+.card:nth-child(3){animation-delay:0.13s}
+.card:nth-child(4){animation-delay:0.18s}
+.card:nth-child(5){animation-delay:0.23s}
+.card:nth-child(6){animation-delay:0.28s}
+/* bottom bar entry */
+.view-cart-btn{animation:softPulse 2.5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
+}
+</style>
+</head>
+<body>
+<!-- ══════ HEADER ══════ -->
+<header class="header">
+  <div class="header-top">
+    <div class="logo-row">
+      <span class="logo-flame">🪔</span>
+      <div>
+        <span class="logo-name">Spice Haven</span>
+        <span class="logo-tag">Pure Vegetarian</span>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="veg-badge"><div class="veg-dot"></div>100% Veg</div>
+      <button class="cart-btn" id="cartBtn" aria-label="View cart">
+        🛒
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" id="searchInput" type="text" placeholder="Search dishes…" autocomplete="off"/>
+    <button class="search-clear" id="searchClear">✕</button>
+  </div>
+</header>
+<!-- ══════ HERO ══════ -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-flame">🪔</span>
+    <div class="hero-ornament"><span>◆</span></div>
+    <h1 class="hero-name">Spice Haven</h1>
+    <p class="hero-subtitle">Pure Vegetarian</p>
+    <div class="hero-ornament"><span>◆</span></div>
+    <p class="hero-tagline">"Authentic Indian Flavors,<br/>Crafted with Love &amp; Tradition"</p>
+    <div class="hero-chips">
+      <span class="hero-chip">🕐 11 AM – 11 PM</span>
+      <span class="hero-chip">🌿 100% Vegetarian</span>
+      <span class="hero-chip">📍 Andheri West, Mumbai</span>
+    </div>
+    <div class="scroll-cue">
+      Explore Our Menu
+      <span class="scroll-cue-arrow">↓</span>
+    </div>
+  </div>
+</section>
+<!-- ══════ TABS ══════ -->
+<nav class="tabs-wrap">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-section="starters">🥟 Starters</button>
+    <button class="tab" data-section="mains">🍛 Mains</button>
+    <button class="tab" data-section="breads">🫓 Breads &amp; Rice</button>
+    <button class="tab" data-section="desserts">🍮 Desserts</button>
+    <button class="tab" data-section="drinks">🥤 Drinks</button>
+  </div>
+</nav>
+<!-- ══════ MENU AREA ══════ -->
+<main class="menu-area" id="menuArea">
+  <!-- rendered by JS -->
+</main>
+<!-- ══════ FOOTER ══════ -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <span class="footer-flame">🪔</span>
+      <h2 class="footer-name">Spice Haven</h2>
+      <p class="footer-tagline">Pure Vegetarian Restaurant</p>
+    </div>
+    <div class="footer-divider"></div>
+    <p class="footer-section-label">Visit Us</p>
+    <div class="footer-info">
+      <div class="footer-info-item">
+        <span>📍</span><span>123 Spice Lane, Andheri West, Mumbai</span>
+      </div>
+      <div class="footer-info-item">
+        <span>📞</span><span>+91 98765 43210</span>
+      </div>
+      <div class="footer-info-item">
+        <span>🕐</span><span>11:00 AM – 11:00 PM · All Days</span>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <p class="footer-section-label">Follow Us</p>
+    <div class="footer-social">
+      <a href="#" class="social-pill">📸 Instagram</a>
+      <a href="#" class="social-pill">📘 Facebook</a>
+      <a href="#" class="social-pill">📍 Directions</a>
+      <a href="#" class="social-pill">📞 Call Us</a>
+    </div>
+    <div class="footer-divider"></div>
+    <p class="footer-section-label">📶 Free WiFi</p>
+    <div class="footer-wifi">
+      <div class="wifi-details">
+        <span>Network: <strong>SpiceHaven_Guest</strong></span>
+        <span>Password: <strong>spice2024</strong></span>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <p class="footer-love">Made with ❤️ in India</p>
+      <p class="footer-copy">© 2025 Spice Haven. All rights reserved.</p>
+      <p class="footer-powered">Powered by Digital Menu</p>
+    </div>
+  </div>
+</footer>
+<!-- ══════ BOTTOM BAR ══════ -->
+<div class="bottom-bar hidden" id="bottomBar">
+  <div class="bottom-bar-info">
+    <div class="bottom-bar-items" id="barItems">0 items</div>
+    <div class="bottom-bar-total" id="barTotal">₹0</div>
+  </div>
+  <button class="view-cart-btn" id="viewCartBtn">🛒 View Cart</button>
+</div>
+<!-- ══════ OVERLAY ══════ -->
+<div class="overlay" id="overlay"></div>
+<!-- ══════ CART DRAWER ══════ -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-header">
+    <div class="drawer-title">🛒 Your Selection</div>
+    <button class="drawer-close" id="drawerClose">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🍽️</div>
+      <p>Your cart is empty.<br/>Add something delicious!</p>
+    </div>
+  </div>
+  <div class="drawer-footer" id="drawerFooter" style="display:none">
+    <div class="total-row">
+      <span class="total-label">Total Items</span>
+      <span class="total-items" id="footerItems">0</span>
+    </div>
+    <div class="total-row" style="margin-top:6px">
+      <span class="total-bill-label">Total</span>
+      <span class="total-bill-val" id="footerTotal">₹0</span>
+    </div>
+  </div>
+</div>
+<!-- ══════ TOAST ══════ -->
+<div class="toast" id="toast"></div>
+<script>
+/* ══════════════════════════════════════
+   MENU DATA
+   ══════════════════════════════════════ */
+const MENU = {
+  starters:{
+    label:'Starters',icon:'🥟',
+    items:[
+      {id:'s1',name:'Samosa (2 pcs)',price:120,desc:'Crispy pastry filled with spiced potatoes, peas & herbs. With tamarind chutney.',tags:['popular'],img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80'},
+      {id:'s2',name:'Paneer Tikka',price:280,desc:'Tandoor-grilled cottage cheese with bell peppers in yogurt marinade.',tags:['spicy'],img:'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&q=80'},
+      {id:'s3',name:'Onion Bhaji',price:160,desc:'Golden fried onion fritters with cumin, coriander & green chilli.',tags:['mild'],img:'https://images.unsplash.com/photo-1548869190-9a3a26c9e8c2?w=400&q=80'},
+      {id:'s4',name:'Hara Bhara Kebab',price:210,desc:'Spinach & pea patties with cashew filling. Served with mint yogurt.',tags:['new'],img:'https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400&q=80'},
+      {id:'s5',name:'Papdi Chaat',price:180,desc:'Crispy papdi with chickpeas, yogurt, tamarind & green chutneys.',tags:['popular'],img:'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400&q=80'},
+      {id:'s6',name:'Dahi Ke Sholay',price:230,desc:'Bread rolls stuffed with spiced hung curd & dry fruits, shallow fried.',tags:[],img:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80'},
+    ]
+  },
+  mains:{
+    label:'Main Course',icon:'🍛',
+    items:[
+      {id:'m1',name:'Paneer Butter Masala',price:340,desc:'Velvety tomato-cashew gravy with soft paneer & cream. A timeless classic.',tags:['popular','mild'],img:'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400&q=80'},
+      {id:'m2',name:'Palak Paneer',price:310,desc:'Creamy puréed spinach curry with fresh cottage cheese.',tags:['popular'],img:'https://images.unsplash.com/photo-1604152135912-04a022e23696?w=400&q=80'},
+      {id:'m3',name:'Dal Makhani',price:280,desc:'Black lentils slow-cooked with butter & cream. Smoky & unforgettable.',tags:['mild'],img:'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&q=80'},
+      {id:'m4',name:'Baingan Bharta',price:260,desc:'Flame-roasted eggplant with onions, tomatoes & spices.',tags:[],img:'https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?w=400&q=80'},
+      {id:'m5',name:'Aloo Dum',price:240,desc:'Baby potatoes in fiery Kashmiri tomato-yogurt gravy.',tags:['spicy'],img:'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&q=80'},
+      {id:'m6',name:'Mix Veg Kadhai',price:290,desc:'Seasonal vegetables in a bold tangy kadhai gravy with whole spices.',tags:['new'],img:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&q=80'},
+    ]
+  },
+  breads:{
+    label:'Breads & Rice',icon:'🫓',
+    items:[
+      {id:'b1',name:'Butter Naan',price:60,desc:'Tandoor-baked bread brushed with butter & nigella seeds.',tags:['popular'],img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80'},
+      {id:'b2',name:'Garlic Naan',price:80,desc:'Naan layered with minced garlic, fresh coriander & butter.',tags:[],img:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80'},
+      {id:'b3',name:'Veg Dum Biryani',price:320,desc:'Saffron basmati rice slow-cooked with seasonal vegetables. With raita.',tags:['popular'],img:'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&q=80'},
+      {id:'b4',name:'Jeera Rice',price:140,desc:'Steamed basmati tempered with cumin seeds & ghee.',tags:['mild'],img:'https://images.unsplash.com/photo-1536304993881-ff86e6dfa898?w=400&q=80'},
+    ]
+  },
+  desserts:{
+    label:'Desserts',icon:'🍮',
+    items:[
+      {id:'d1',name:'Gulab Jamun',price:160,desc:'Milk dumplings in rose-cardamom syrup. Served warm with kulfi.',tags:['popular'],img:'https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?w=400&q=80'},
+      {id:'d2',name:'Kheer',price:150,desc:'Rice pudding with saffron, cardamom & crushed pistachios. Served chilled.',tags:[],img:'https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=400&q=80'},
+      {id:'d3',name:'Mango Kulfi',price:140,desc:'Traditional Indian ice cream with fresh Alphonso mango.',tags:['new'],img:'https://images.unsplash.com/photo-1488900128323-21503983a07e?w=400&q=80'},
+      {id:'d4',name:'Rasmalai',price:180,desc:'Paneer discs in chilled saffron cream, garnished with rose petals.',tags:['popular'],img:'https://images.unsplash.com/photo-1571167366136-b57e7b8e707d?w=400&q=80'},
+    ]
+  },
+  drinks:{
+    label:'Drinks',icon:'🥤',
+    items:[
+      {id:'dr1',name:'Mango Lassi',price:120,desc:'Chilled yogurt blended with Alphonso mangoes & cardamom.',tags:['popular'],img:'https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400&q=80'},
+      {id:'dr2',name:'Masala Chai',price:60,desc:'Milk tea with ginger, cardamom, cinnamon & black pepper.',tags:[],img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80'},
+      {id:'dr3',name:'Rose Sharbat',price:90,desc:'Chilled rose syrup with lemon & basil seeds.',tags:['new'],img:'https://images.unsplash.com/photo-1497534446932-c925b458314e?w=400&q=80'},
+      {id:'dr4',name:'Nimbu Pani',price:70,desc:'Fresh lime water with black salt, cumin & mint.',tags:['mild'],img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80'},
+      {id:'dr5',name:'Sweet Lassi',price:90,desc:'Blended yogurt with sugar & cardamom. Soothing & creamy.',tags:['popular'],img:'https://images.unsplash.com/photo-1571167366136-b57e7b8e707d?w=400&q=80'},
+      {id:'dr6',name:'Jaljeera',price:80,desc:'Cumin-mint cooler with tamarind & black salt. A digestive classic.',tags:[],img:'https://images.unsplash.com/photo-1497534446932-c925b458314e?w=400&q=80'},
+    ]
+  }
+};
+/* tag config with emoji labels */
+const TAG_CONFIG = {
+  spicy:{cls:'tag-spicy',label:'🌶️ Spicy'},
+  mild:{cls:'tag-mild',label:'🌿 Mild'},
+  new:{cls:'tag-new',label:'✨ New'}
+};
+/* ══════════════════════════════════════
+   STATE
+   ══════════════════════════════════════ */
+let cart = {};
+let activeSection = 'starters';
+let searchQuery = '';
+/* ══════════════════════════════════════
+   RENDER MENU
+   ══════════════════════════════════════ */
+function renderMenu(){
+  const area = document.getElementById('menuArea');
+  const q = searchQuery.toLowerCase().trim();
+  if(q){
+    let results = [];
+    Object.values(MENU).forEach(sec=>{
+      sec.items.forEach(item=>{
+        if(item.name.toLowerCase().includes(q)||item.desc.toLowerCase().includes(q))
+          results.push(item);
+      });
+    });
+    if(!results.length){
+      area.innerHTML='<div class="no-results">🔍 No dishes found for "<strong>'+escHtml(q)+'</strong>"</div>';
+      return;
+    }
+    area.innerHTML='<div class="section"><div class="section-title"><span>🔍</span> Results for "'+escHtml(q)+'"</div><div class="grid" id="grid-search"></div></div>';
+    const grid=document.getElementById('grid-search');
+    results.forEach(item=>grid.appendChild(makeCard(item)));
+    return;
+  }
+  const sec = MENU[activeSection];
+  area.innerHTML='<div class="section"><div class="section-title"><span>'+sec.icon+'</span> '+sec.label+'</div><div class="grid" id="grid-main"></div></div>';
+  const grid=document.getElementById('grid-main');
+  sec.items.forEach(item=>grid.appendChild(makeCard(item)));
+}
+function escHtml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function makeCard(item){
+  const div=document.createElement('div');
+  div.className='card';
+  /* filter 'popular' from tag chips — it shows as badge on image */
+  const displayTags = item.tags.filter(t=>t!=='popular');
+  const tagsHtml = displayTags.map(t=>{
+    const c=TAG_CONFIG[t];
+    return c?`<span class="tag ${c.cls}">${c.label}</span>`:'';
+  }).join('');
+  div.innerHTML=`
+    <div class="card-img-wrap">
+      <img class="card-img" src="${item.img}" alt="${escHtml(item.name)}" loading="lazy"/>
+      <div class="card-veg"><div class="card-veg-dot"></div></div>
+      ${item.tags.includes('popular')?'<div class="card-popular">★ Popular</div>':''}
+    </div>
+    <div class="card-body">
+      ${tagsHtml?'<div class="card-tags">'+tagsHtml+'</div>':''}
+      <div class="card-name">${escHtml(item.name)}</div>
+      <div class="card-desc">${escHtml(item.desc)}</div>
+      <div class="card-footer">
+        <span class="card-price">₹${item.price}</span>
+        <button class="add-btn" data-id="${item.id}" aria-label="Add ${escHtml(item.name)}">+</button>
+      </div>
+    </div>`;
+  const addBtn = div.querySelector('.add-btn');
+  addBtn.addEventListener('click',e=>{
+    e.stopPropagation();
+    addToCart(item);
+    /* micro-animation */
+    addBtn.style.animation='addPop 0.3s ease';
+    setTimeout(()=>addBtn.style.animation='',300);
+  });
+  return div;
+}
+/* ══════════════════════════════════════
+   CART
+   ══════════════════════════════════════ */
+function addToCart(item){
+  if(cart[item.id]) cart[item.id].qty++;
+  else cart[item.id]={item,qty:1};
+  updateCartUI();
+  showToast('Added '+item.name);
+}
+function changeQty(id,delta){
+  if(!cart[id]) return;
+  cart[id].qty+=delta;
+  if(cart[id].qty<=0) delete cart[id];
+  updateCartUI();
+  renderDrawer();
+}
+function updateCartUI(){
+  const entries=Object.values(cart);
+  const totalQty=entries.reduce((s,e)=>s+e.qty,0);
+  const totalPrice=entries.reduce((s,e)=>s+(e.item.price*e.qty),0);
+  const badge=document.getElementById('cartBadge');
+  if(totalQty>0){badge.textContent=totalQty;badge.classList.add('show');}
+  else badge.classList.remove('show');
+  const bar=document.getElementById('bottomBar');
+  if(totalQty>0){
+    bar.classList.remove('hidden');
+    document.getElementById('barItems').textContent=totalQty+' item'+(totalQty>1?'s':'');
+    document.getElementById('barTotal').textContent='₹'+totalPrice;
+  } else {
+    bar.classList.add('hidden');
+  }
+}
+function renderDrawer(){
+  const body=document.getElementById('drawerBody');
+  const footer=document.getElementById('drawerFooter');
+  const entries=Object.values(cart);
+  if(!entries.length){
+    body.innerHTML='<div class="cart-empty"><div class="cart-empty-icon">🍽️</div><p>Your cart is empty.<br/>Add something delicious!</p></div>';
+    footer.style.display='none';
+    return;
+  }
+  body.innerHTML='';
+  entries.forEach(({item,qty})=>{
+    const row=document.createElement('div');
+    row.className='cart-item';
+    row.innerHTML=`
+      <img class="cart-item-img" src="${item.img}" alt="${escHtml(item.name)}"/>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${escHtml(item.name)}</div>
+        <div class="cart-item-price">₹${item.price} each</div>
+        <div class="qty-row">
+          <button class="qty-btn minus" data-id="${item.id}" data-d="-1">−</button>
+          <span class="qty-num">${qty}</span>
+          <button class="qty-btn" data-id="${item.id}" data-d="1">+</button>
+        </div>
+      </div>`;
+    row.querySelectorAll('.qty-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        changeQty(btn.dataset.id,parseInt(btn.dataset.d));
+        updateCartUI();
+      });
+    });
+    body.appendChild(row);
+  });
+  const totalQty=entries.reduce((s,e)=>s+e.qty,0);
+  const totalPrice=entries.reduce((s,e)=>s+(e.item.price*e.qty),0);
+  document.getElementById('footerItems').textContent=totalQty;
+  document.getElementById('footerTotal').textContent='₹'+totalPrice;
+  footer.style.display='block';
+}
+/* ══════════════════════════════════════
+   DRAWER OPEN / CLOSE
+   ══════════════════════════════════════ */
+function openDrawer(){
+  renderDrawer();
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeDrawer(){
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('cartBtn').addEventListener('click',openDrawer);
+document.getElementById('viewCartBtn').addEventListener('click',openDrawer);
+document.getElementById('drawerClose').addEventListener('click',closeDrawer);
+document.getElementById('overlay').addEventListener('click',closeDrawer);
+/* ══════════════════════════════════════
+   TOAST
+   ══════════════════════════════════════ */
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent='🛒 '+msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2000);
+}
+/* ══════════════════════════════════════
+   TABS
+   ══════════════════════════════════════ */
+document.getElementById('tabs').addEventListener('click',e=>{
+  const btn=e.target.closest('.tab');
+  if(!btn) return;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  activeSection=btn.dataset.section;
+  searchQuery='';
+  document.getElementById('searchInput').value='';
+  document.getElementById('searchClear').style.display='none';
+  renderMenu();
+  /* smooth scroll to menu area below sticky tabs */
+  document.getElementById('menuArea').scrollIntoView({behavior:'smooth',block:'start'});
+});
+/* ══════════════════════════════════════
+   SEARCH
+   ══════════════════════════════════════ */
+document.getElementById('searchInput').addEventListener('input',function(){
+  searchQuery=this.value;
+  document.getElementById('searchClear').style.display=this.value?'block':'none';
+  renderMenu();
+});
+document.getElementById('searchClear').addEventListener('click',function(){
+  document.getElementById('searchInput').value='';
+  searchQuery='';
+  this.style.display='none';
+  renderMenu();
+});
+/* ══════════════════════════════════════
+   INIT
+   ══════════════════════════════════════ */
+renderMenu();
+</script>
+</body>
+</html>
